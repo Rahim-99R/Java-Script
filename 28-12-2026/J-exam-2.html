@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <label for="">Email </label>
+    <input type="email" id="email" oninput="checkEmail()">
+    <small id="emailInfo"></small> <br>
+
+    <script>
+        function checkEmail() {
+            let email = document.getElementById('email').value;
+            let info = document.getElementById('emailInfo');
+
+            let pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (email.length == 0) {
+                info.innerHTML = "Email Address is Wrong ";
+                
+
+            }
+
+            else if (!pattern.test(email)) {
+                info.innerHTML = "Email Address is Wrong";
+                
+
+            }
+            else {
+                info.innerHTML = "Email Address is correct";
+               
+            }
+        }
+
+       </script>
+</body>
+</html>

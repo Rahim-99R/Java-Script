@@ -17,6 +17,129 @@
     <label for="">Password</label>
     <input type="password" id="password" placeholder="Full Name" oninput="checkName"> <br>
     <small id="passwordInfo"></small> <br>
+ <script>
+
+
+        let password = document.getElementById('password').value;
+
+        function checkName() {
+            let name = document.getElementById('name').value;
+            let info = document.getElementById('nameInfo');
+            if (name.length == 0) {
+                let message = "Name must not be Empty";
+                info.innerHTML = message;
+                info.style.color = "red";
+                info.style.fontSize = "8px";
+            }
+
+            else if (!(name.length >= 4 && name.length <= 30)) {
+
+                let message = "Name must be between 4 to 30 character";
+                info.innerHTML = message;
+                info.style.color = "red";
+                info.style.fontSize = "8px";
+
+            }
+            else {
+                info.innerHTML = "";
+                let naInfo = document.getElementById('naInfo')
+                naInfo.innerHTML = "✔️ Valid";
+                naInfo.style.color = "Green";
+            }
+        }
+
+        function checkEmail() {
+            let email = document.getElementById('email').value;
+            let info = document.getElementById('emailInfo');
+
+            let pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (email.length == 0) {
+                info.innerHTML = "❌";
+                info.style.color = "Red";
+
+            }
+
+            else if (!pattern.test(email)) {
+                info.innerHTML = "❌";
+                info.style.color = "Red";
+
+            }
+            else {
+                info.innerHTML = "✔️";
+                info.style.color = "Green";
+            }
+        }
+
+        function checkPassword() {
+
+            let password = document.getElementById('password').value;
+            let pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            let info = document.getElementById('passwordInfo');
+
+            let minLength = 8;
+            let hasLowercase = /[a-z]/;
+            let hasUppercase = /[A-Z]/;
+            let hasNumber = /\d/;
+            let hasSpecial = /[@$!%*?&]/;
+
+
+            if (password.length == 0) {
+                info.innerHTML = "❌";
+                info.style.color = "Red";
+
+            }
+            
+
+            else if (!hasLowercase.test(password)) {
+                info.innerHTML = "No Lower Case";
+                info.style.color = "Red";
+
+            }
+
+            else if (!hasUppercase.test(password)) {
+                info.innerHTML = "No Upper Case";
+                info.style.color = "Red";
+
+            }
+            else if (!hasNumber.test(password)) {
+                info.innerHTML = "No Number";
+                info.style.color = "Red";
+
+            }
+            else if (!hasSpecial.test(password)) {
+                info.innerHTML = "No Symbol";
+                info.style.color = "Red";
+
+            }
+
+            else {
+
+                info.innerHTML = "✔️";
+                info.style.color = "Green";
+            }
+
+         
+
+        }
+
+        function seeEyeButton() {
+
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('toggleBtn');
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleBtn.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                toggleBtn.textContent = "Show";
+            }
+
+        }
+
+
+
+    </script>
 
 </body>
 </html>
