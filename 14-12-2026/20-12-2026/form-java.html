@@ -23,6 +23,10 @@
         <input type="radio" name="gender" value="Female">Female <br> <br>
 
         <label for="">Subject</label>
+        <input type="checkbox" value="JEE">JEE
+        <input type="checkbox" value="JDD">JDD
+        <input type="checkbox" value="NT">NT <br> <br>
+        <label for="">Location</label>
         <select name="" id="location">
             <option value="Dhanmondi">Dhanmondi</option>
             <option value="Mohammadpur">Mohammadpur</option>
@@ -56,7 +60,7 @@ let output = "Name: " + name + " <br>";
     output += "Contact: " + contact + " <br>";
     output += "Remarks: " + remarks + " <br>";
     output += "Gender: " + gender + " <br>";
-    output += "Subject: " + subject + " <br>";
+    output += "Subject: " + subject.join(', ') + " <br>";
     output += "Location: " + location + " <br>";
 
     let newWindow = window.open('','_blank');
